@@ -1,0 +1,55 @@
+﻿CHUYỂN ĐỔI HÀNG LOẠT DWG <-> DXF  (DwgDxfConverter v1.0)
+===========================================================
+
+1. CÀI BỘ MÁY CHUYỂN ĐỔI (làm 1 lần)
+   App dùng ODA File Converter (miễn phí, của Open Design Alliance) để đọc/ghi DWG và DXF.
+   - Tải bản Windows (.msi) tại: https://www.opendesign.com/guestfiles/oda_file_converter
+   - Cài đặt mặc định (vào C:\Program Files\ODA\...).
+   - App tự tìm ODA. Nếu không thấy, bấm "Chọn..." ở dòng "ODA File Converter"
+     và chỉ tới file ODAFileConverter.exe.
+
+2. CHẠY APP
+   - Giải nén, chạy DwgDxfConverter.exe. Không cần cài đặt.
+     Windows 10/11 đã có sẵn .NET Framework mà app cần.
+   - Lần đầu Windows có thể báo "Windows protected your PC" vì app chưa ký số:
+     bấm "More info" -> "Run anyway".
+
+3. CÁCH DÙNG
+   - Kéo thả file .dwg/.dxf hoặc cả thư mục vào khung giữa (thả bao nhiêu file cũng được).
+     Cũng có thể kéo thả thẳng lên biểu tượng DwgDxfConverter.exe.
+   - Chiều chuyển đổi:
+       Tự động: file .dwg -> .dxf, file .dxf -> .dwg (cả hai cùng lúc)
+       Hoặc chỉ DWG -> DXF / chỉ DXF -> DWG (file chiều kia sẽ được bỏ qua).
+   - Lưu theo phiên bản: mặc định AutoCAD 2018 (mở được bằng AutoCAD 2018 đến bản mới nhất).
+     Chọn bản cũ hơn nếu người nhận dùng AutoCAD đời cũ.
+   - Thư mục lưu: chọn 1 thư mục để lưu toàn bộ bản vẽ,
+     hoặc tích "Lưu ngay cạnh file gốc".
+   - Giữ cấu trúc thư mục con: khi thả cả thư mục dự án, app tạo lại đúng cây thư mục
+     (Dự án A\Tầng 1\..., Dự án A\Tầng 2\...) bên trong thư mục lưu.
+   - Khi file đích đã có: Hỏi tôi / Ghi đè / Bỏ qua / Lưu thêm bản mới "tên (1)".
+   - Số file chạy cùng lúc: tăng để nhanh hơn. File nặng vài trăm MB nên để 1-2 cho đỡ tốn RAM.
+   - Bấm "Bắt đầu chuyển đổi". Bấm "Dừng" bất cứ lúc nào.
+     Chuột phải vào 1 file đang chạy -> "Dừng file đang chạy này" (nếu 1 file bị treo).
+   - Rê chuột vào dòng báo lỗi để xem chi tiết. Chuột phải -> "Đặt lại để chạy lại".
+   - Nhấp đúp 1 dòng để mở thư mục chứa file đã chuyển.
+
+4. GHI CHÚ
+   - Tên bản vẽ giữ nguyên, chỉ đổi đuôi file. Nếu 2 file trùng tên ở 2 thư mục khác nhau
+     cùng lưu vào 1 chỗ, file sau được thêm " (2)" để không ghi đè lên nhau
+     (bật "Giữ cấu trúc thư mục con" để giữ nguyên tên cho cả hai).
+   - File gốc không bị sửa. Trong lúc chạy, app tạo thư mục tạm ẩn ".~dwgdxf_..."
+     và tự xóa khi xong.
+   - Không giới hạn số lượng hay dung lượng file: app không tự nạp bản vẽ vào bộ nhớ.
+     Giới hạn thực tế chỉ là RAM khi ODA mở từng file và chỗ trống trên ổ đĩa.
+   - Xref, ảnh chèn, font: đường dẫn trong bản vẽ được giữ nguyên, app không copy kèm.
+   - Cài đặt được nhớ ở %APPDATA%\DwgDxfBatch\settings.ini
+
+5. DÒNG LỆNH (tùy chọn, cho người dùng nâng cao)
+   DwgDxfConverter.exe "D:\Du an" "D:\file.dwg" --out="D:\Xuat" --mode=dwg2dxf --start
+   Tham số: --out=THƯ_MỤC | --same-folder | --flat | --keep-structure
+            --mode=auto|dwg2dxf|dxf2dwg | --version=ACAD2018|ACAD2013|ACAD2010|ACAD2007|ACAD2004|ACAD2000
+            --conflict=ask|overwrite|skip|rename | --threads=N | --start | --exit-when-done
+
+6. TỰ BIÊN DỊCH LẠI TỪ MÃ NGUỒN (tùy chọn)
+   Mở thư mục "ma_nguon", chạy build.bat. Dùng trình biên dịch C# có sẵn trong Windows,
+   không cần Visual Studio. Kết quả: DwgDxfConverter.exe trong cùng thư mục.

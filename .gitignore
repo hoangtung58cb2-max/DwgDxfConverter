@@ -1,0 +1,6 @@
+# Build output - the .exe is published as a GitHub Release, not committed
+*.exe
+*.pdb
+*.obj
+bin/
+obj/
